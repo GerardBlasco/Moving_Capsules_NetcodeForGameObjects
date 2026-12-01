@@ -35,6 +35,8 @@ public class PlayerController : NetworkBehaviour
 
     [SerializeField] Transform grabbablePivot;
 
+    [SerializeField] Transform testFallingMapSpawnpoint;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -45,6 +47,8 @@ public class PlayerController : NetworkBehaviour
     {
         base.OnNetworkSpawn();
 
+        testFallingMapSpawnpoint = FindAnyObjectByType<Spawnpoint>().transform;
+
         if (IsServer)
         {
             rb.isKinematic = false;
@@ -52,6 +56,8 @@ public class PlayerController : NetworkBehaviour
         {
             rb.isKinematic = true;
         }
+
+        transform.position = testFallingMapSpawnpoint.position;
     }
 
     void Update()
