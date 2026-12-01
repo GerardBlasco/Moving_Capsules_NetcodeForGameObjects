@@ -7,8 +7,6 @@ public class PlayerController : NetworkBehaviour
 {
     private float speed = 5f;
 
-    private float rotationSpeed = 500f;
-
     private float jumpForce = 5f;
 
     private Vector2 inputVector;
@@ -37,6 +35,20 @@ public class PlayerController : NetworkBehaviour
 
     [SerializeField] Transform testFallingMapSpawnpoint;
 
+    [Header("Camera Settings")]
+
+    [SerializeField] private GameObject playerCamera;
+
+    [SerializeField] private Transform cameraPivot;
+
+    [SerializeField] private float mouseSensitivity = 0.15f;
+
+    [SerializeField] private float minPitch = -60f;
+    [SerializeField] private float maxPitch = 60f;
+
+    private float cameraPitch;
+    private float playerYaw;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -57,13 +69,28 @@ public class PlayerController : NetworkBehaviour
             rb.isKinematic = true;
         }
 
+        if (playerCamera != null)
+        {
+            playerCamera.SetActive(IsOwner);
+        }
+
         transform.position = testFallingMapSpawnpoint.position;
+
+        playerYaw = transform.eulerAngles.y;
+
+        if (IsOwner)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
     }
 
     void Update()
     {
         // REGLA DE ORO DE NETCODE: SOlo el cliente dueño (IsOwner) lee sus propias entradas de teclado
         if (!IsOwner) return;
+
+        HandleMouseLook();
 
         // 1. Lectura del input local en el cliente dueño
         float horizontal = 0f;
@@ -93,7 +120,7 @@ public class PlayerController : NetworkBehaviour
         Vector2 input = new Vector2(horizontal, vertical).normalized;
 
         // 3. Enviar la entrada de control de movimiento al servidor mediante un ServerRpc
-        SubmitInputServerRpc(input);
+        SubmitInputServerRpc(input, playerYaw);
     }
 
     private void FixedUpdate()
@@ -101,27 +128,34 @@ public class PlayerController : NetworkBehaviour
         // REGLA DE ORO DE NETCODE: Solo el server calcula y aplica cambios de físicas autoritativas
         if (!IsServer) return;
 
-        // Control del movimiento
-        Vector3 moveDirection = new Vector3(inputVector.x, 0f, inputVector.y);
+        // Control de la rotación.
+        Quaternion targetRotation = Quaternion.Euler(
+            0f,
+            playerYaw,
+            0f
+        );
+
+        rb.MoveRotation(targetRotation);
+
+        // Control del movimiento relativo al jugador.
+        Vector3 localDirection = new Vector3(
+            inputVector.x,
+            0f,
+            inputVector.y
+        );
+
+        Vector3 moveDirection = targetRotation * localDirection;
 
         Vector3 targetVelocity = moveDirection * speed;
 
-        if (onKnockback)
+        // Aplicamos movimiento si no está recibiendo knockback.
+        if (!onKnockback)
         {
-            rb.linearVelocity = rb.linearVelocity;
-        }
-        else
-        {
-            rb.linearVelocity = new Vector3(targetVelocity.x, rb.linearVelocity.y, targetVelocity.z);
-        }
-
-        // Control de la rotación
-        if (moveDirection.sqrMagnitude != 0f)
-        {
-            Quaternion rotationDirection = Quaternion.LookRotation(moveDirection, Vector3.up);
-            Quaternion targetRotation = Quaternion.RotateTowards(rb.rotation, rotationDirection, rotationSpeed * Time.fixedDeltaTime);
-
-            rb.MoveRotation(targetRotation);
+            rb.linearVelocity = new Vector3(
+                targetVelocity.x,
+                rb.linearVelocity.y,
+                targetVelocity.z
+            );
         }
 
         // Control del estado de si el jugador esta en contacto con el suelo
@@ -156,14 +190,15 @@ public class PlayerController : NetworkBehaviour
     }
 
     // El server recibe la dirección pedida por el cliente
-    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
-    private void SubmitInputServerRpc(Vector2 input)
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+    private void SubmitInputServerRpc(Vector2 input, float yaw)
     {
-        inputVector = input;
+        inputVector = Vector2.ClampMagnitude(input, 1f);
+        playerYaw = yaw;
     }
 
     // El server recibe la peticion de salto pedida por el cliente
-    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void SubmitJumpServerRpc()
     {
         tryiedToJump = true;
@@ -182,7 +217,7 @@ public class PlayerController : NetworkBehaviour
         tryiedToThrowItem = true;
     }*/
 
-    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void SubmitThrowPreparationServerRpc(bool value)
     {
         preparingToThrow = value;
@@ -262,7 +297,7 @@ public class PlayerController : NetworkBehaviour
         ThrowGrabbable(throwPower);
     }
 
-    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void InteractServerRpc()
     {
         if (grabbable != null)
@@ -284,5 +319,31 @@ public class PlayerController : NetworkBehaviour
             grabbable.DropObject();
             grabbable.transform.position = transform.position;
         }
+    }
+
+    private void HandleMouseLook()
+    {
+        if (Mouse.current == null) return;
+
+        Vector2 mouseDelta = Mouse.current.delta.ReadValue();
+
+        // Rotación horizontal del jugador.
+        playerYaw += mouseDelta.x * mouseSensitivity;
+        playerYaw = Mathf.Repeat(playerYaw, 360f);
+
+        // Rotación vertical de la cámara.
+        cameraPitch -= mouseDelta.y * mouseSensitivity;
+
+        cameraPitch = Mathf.Clamp(
+            cameraPitch,
+            minPitch,
+            maxPitch
+        );
+
+        cameraPivot.localRotation = Quaternion.Euler(
+            cameraPitch,
+            0f,
+            0f
+        );
     }
 }
