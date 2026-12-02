@@ -6,6 +6,7 @@ using Unity.Netcode;
 /// Gestiona la selección aleatoria y la rotura
 /// sincronizada de los círculos de un piso.
 /// </summary>
+[RequireComponent(typeof(NetworkObject))]
 public class FloorController : NetworkBehaviour
 {
     #region Variables

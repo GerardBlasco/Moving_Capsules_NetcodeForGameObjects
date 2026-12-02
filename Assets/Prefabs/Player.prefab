@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 9111262108735943737}
   - component: {fileID: 7358656878585015839}
   - component: {fileID: 1007036408121538330}
+  - component: {fileID: 1146654349500457188}
   m_Layer: 2
   m_Name: Player
   m_TagString: Player
@@ -109,7 +110,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 130843032369167228}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 91205d90c032f9a4e90f98f98fc48214, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -137,7 +138,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 2578402339
+  GlobalObjectIdHash: 2292226348
   InScenePlacedSourceGlobalObjectIdHash: 2292226348
   m_InScenePlacedDisabledByDefault: 1
   DeferredDespawnTick: 0
@@ -168,7 +169,6 @@ MonoBehaviour:
   minThrowPower: 1
   maxThrowPower: 20
   grabbablePivot: {fileID: 4552098009358425027}
-  testFallingMapSpawnpoint: {fileID: 0}
   playerCamera: {fileID: 6246347397375042183}
   cameraPivot: {fileID: 5031975073481851461}
   mouseSensitivity: 0.15
@@ -378,6 +378,24 @@ MonoBehaviour:
   leftHand: {fileID: 8361229054450479273}
   flashDuration: 0.3
   flashMaterial: {fileID: 2100000, guid: 62f9c302f56901a439b4b516d0712262, type: 2}
+--- !u!114 &1146654349500457188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 130843032369167228}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ffef42e4da3b214f9c7d91afe27749b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerRespawn
+  ShowTopMostFoldoutHeaderGroup: 1
+  currentFloor: 0
+  currentRespawnZone: {fileID: 0}
+  minPlayerDistance: 2
+  maxRespawnAttempts: 100
+  respawnCooldown: 0.5
 --- !u!1 &372083622114180102
 GameObject:
   m_ObjectHideFlags: 0

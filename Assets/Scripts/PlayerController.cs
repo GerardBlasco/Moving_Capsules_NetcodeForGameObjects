@@ -33,8 +33,6 @@ public class PlayerController : NetworkBehaviour
 
     [SerializeField] Transform grabbablePivot;
 
-    [SerializeField] Transform testFallingMapSpawnpoint;
-
     [Header("Camera Settings")]
 
     [SerializeField] private GameObject playerCamera;
@@ -59,8 +57,6 @@ public class PlayerController : NetworkBehaviour
     {
         base.OnNetworkSpawn();
 
-        testFallingMapSpawnpoint = FindAnyObjectByType<Spawnpoint>().transform;
-
         if (IsServer)
         {
             rb.isKinematic = false;
@@ -73,8 +69,6 @@ public class PlayerController : NetworkBehaviour
         {
             playerCamera.SetActive(IsOwner);
         }
-
-        transform.position = testFallingMapSpawnpoint.position;
 
         playerYaw = transform.eulerAngles.y;
 

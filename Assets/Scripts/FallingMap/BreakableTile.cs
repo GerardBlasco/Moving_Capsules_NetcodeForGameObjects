@@ -18,6 +18,11 @@ public class BreakableTile : MonoBehaviour
     public bool IsBreakable => isBreakable;
     public bool IsBroken => isBroken;
 
+    [Header("Break Configuration")]
+
+    [Tooltip("Velocidad vertical mínima de impacto necesaria para romper el círculo")]
+    private float minImpactSpeed = 4f;
+
     #endregion
 
     #region Initialization
@@ -47,7 +52,7 @@ public class BreakableTile : MonoBehaviour
     {
         if (floorController == null) return;
 
-        // Solo el servidor puede detectar y gestionar la rotura.
+        // Solo el servidor gestiona la rotura.
         if (!floorController.IsServer) return;
 
         if (!isBreakable || isBroken) return;
@@ -58,8 +63,12 @@ public class BreakableTile : MonoBehaviour
 
         if (player == null) return;
 
-        // Comprobamos que el jugador está pisando el círculo
-        // y no golpeándolo lateralmente o desde abajo.
+        // Comprobamos la velocidad vertical del impacto.
+        float impactSpeed = Mathf.Abs(collision.relativeVelocity.y);
+
+        if (impactSpeed < minImpactSpeed) return;
+
+        // Comprobamos que el impacto se produce desde arriba.
         foreach (ContactPoint contact in collision.contacts)
         {
             if (Vector3.Dot(contact.normal, Vector3.down) > 0.5f)
