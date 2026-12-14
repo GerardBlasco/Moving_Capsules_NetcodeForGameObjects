@@ -142,14 +142,37 @@ public class PlayerController : NetworkBehaviour
 
         Vector3 targetVelocity = moveDirection * speed;
 
+        // Obtenemos la velocidad externa producida por el viento.
+        Vector3 windVelocity = Vector3.zero;
+
+        if (WindController.Instance != null)
+        {
+            windVelocity = WindController.Instance.WindVelocity;
+        }
+
         // Aplicamos movimiento si no está recibiendo knockback.
         if (!onKnockback)
         {
+            Vector3 finalVelocity =
+                targetVelocity + windVelocity;
+
             rb.linearVelocity = new Vector3(
-                targetVelocity.x,
+                finalVelocity.x,
                 rb.linearVelocity.y,
-                targetVelocity.z
+                finalVelocity.z
             );
+        }
+        else
+        {
+            // Durante un knockback no sobrescribimos la velocidad.
+            // Aplicamos el viento como una aceleración externa.
+            if (WindController.Instance != null)
+            {
+                rb.AddForce(
+                    WindController.Instance.WindAcceleration,
+                    ForceMode.Acceleration
+                );
+            }
         }
 
         // Control del estado de si el jugador esta en contacto con el suelo

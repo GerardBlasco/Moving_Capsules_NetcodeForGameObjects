@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/WindMap.unity
+    guid: bb7851319714f3546a5638b34efa60e3
+  - enabled: 1
     path: Assets/Scenes/FallingMap.unity
     guid: f40cb7fddf387ea4faae6c7e5e9e24b2
   - enabled: 1

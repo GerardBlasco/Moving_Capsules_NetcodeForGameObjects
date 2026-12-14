@@ -251,6 +251,74 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 7758944600842202773, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
+--- !u!1 &73637896
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 73637897}
+  - component: {fileID: 73637899}
+  - component: {fileID: 73637898}
+  m_Layer: 0
+  m_Name: CheckpointZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &73637897
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 73637896}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0.14}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1064033113}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &73637898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 73637896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
+  floorIndex: 2
+  respawnZone: {fileID: 1503540024}
+--- !u!65 &73637899
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 73637896}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 0.1, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!64 &81466163
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -910,7 +978,6 @@ GameObject:
   - component: {fileID: 205461749}
   - component: {fileID: 205461751}
   - component: {fileID: 205461750}
-  - component: {fileID: 205461752}
   m_Layer: 0
   m_Name: RespawnZone
   m_TagString: Untagged
@@ -971,20 +1038,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 0.1, z: 9}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &205461752
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 205461748}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
-  floorIndex: 6
-  respawnZone: {fileID: 205461750}
 --- !u!64 &205660172
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1251,7 +1304,6 @@ GameObject:
   - component: {fileID: 261018092}
   - component: {fileID: 261018094}
   - component: {fileID: 261018093}
-  - component: {fileID: 261018095}
   m_Layer: 0
   m_Name: RespawnZone
   m_TagString: Untagged
@@ -1312,20 +1364,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 0.1, z: 9}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &261018095
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 261018091}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
-  floorIndex: 4
-  respawnZone: {fileID: 261018093}
 --- !u!64 &263247219
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -2514,7 +2552,6 @@ GameObject:
   - component: {fileID: 554865680}
   - component: {fileID: 554865682}
   - component: {fileID: 554865681}
-  - component: {fileID: 554865683}
   m_Layer: 0
   m_Name: RespawnZone
   m_TagString: Untagged
@@ -2575,20 +2612,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 0.1, z: 9}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &554865683
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 554865679}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
-  floorIndex: 5
-  respawnZone: {fileID: 554865681}
 --- !u!1 &563678749
 GameObject:
   m_ObjectHideFlags: 0
@@ -3428,7 +3451,6 @@ GameObject:
   - component: {fileID: 764569289}
   - component: {fileID: 764569291}
   - component: {fileID: 764569290}
-  - component: {fileID: 764569292}
   m_Layer: 0
   m_Name: RespawnZone
   m_TagString: Untagged
@@ -3489,20 +3511,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 0.1, z: 9}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &764569292
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764569288}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
-  floorIndex: 3
-  respawnZone: {fileID: 764569290}
 --- !u!64 &766414671
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -4365,6 +4373,74 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -3346280633425927617, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
+--- !u!1 &996404846
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 996404847}
+  - component: {fileID: 996404849}
+  - component: {fileID: 996404848}
+  m_Layer: 0
+  m_Name: CheckpointZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &996404847
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996404846}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0.14}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2078758934}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &996404848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996404846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
+  floorIndex: 10
+  respawnZone: {fileID: 1203106628}
+--- !u!65 &996404849
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996404846}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 0.1, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1001991560
 GameObject:
   m_ObjectHideFlags: 0
@@ -5643,10 +5719,16 @@ PrefabInstance:
       addedObject: {fileID: 1503540023}
     - targetCorrespondingSourceObject: {fileID: 9050168312562712486, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 73637897}
+    - targetCorrespondingSourceObject: {fileID: 9050168312562712486, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 565534903}
     - targetCorrespondingSourceObject: {fileID: -349854951229102186, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
       insertIndex: -1
       addedObject: {fileID: 764569289}
+    - targetCorrespondingSourceObject: {fileID: -349854951229102186, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1094848573}
     - targetCorrespondingSourceObject: {fileID: -349854951229102186, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
       insertIndex: -1
       addedObject: {fileID: 898296810}
@@ -5655,10 +5737,16 @@ PrefabInstance:
       addedObject: {fileID: 261018092}
     - targetCorrespondingSourceObject: {fileID: 5961712781747662424, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1877261089}
+    - targetCorrespondingSourceObject: {fileID: 5961712781747662424, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 585094067}
     - targetCorrespondingSourceObject: {fileID: -4852814918986847170, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
       insertIndex: -1
       addedObject: {fileID: 554865680}
+    - targetCorrespondingSourceObject: {fileID: -4852814918986847170, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1131435267}
     - targetCorrespondingSourceObject: {fileID: -4852814918986847170, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1475206742}
@@ -5667,10 +5755,16 @@ PrefabInstance:
       addedObject: {fileID: 205461749}
     - targetCorrespondingSourceObject: {fileID: -3606692180824377652, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1732560667}
+    - targetCorrespondingSourceObject: {fileID: -3606692180824377652, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 267960078}
     - targetCorrespondingSourceObject: {fileID: -1797646925099385798, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1685641435}
+    - targetCorrespondingSourceObject: {fileID: -1797646925099385798, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1437371880}
     - targetCorrespondingSourceObject: {fileID: -1797646925099385798, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
       insertIndex: -1
       addedObject: {fileID: 237939813}
@@ -5679,16 +5773,25 @@ PrefabInstance:
       addedObject: {fileID: 1953192758}
     - targetCorrespondingSourceObject: {fileID: 4723116217713154604, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1607898874}
+    - targetCorrespondingSourceObject: {fileID: 4723116217713154604, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 1001991561}
     - targetCorrespondingSourceObject: {fileID: -659126348748896731, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1429145074}
     - targetCorrespondingSourceObject: {fileID: -659126348748896731, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1357055949}
+    - targetCorrespondingSourceObject: {fileID: -659126348748896731, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 1475381863}
     - targetCorrespondingSourceObject: {fileID: -1859661512007907502, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1203106627}
+    - targetCorrespondingSourceObject: {fileID: -1859661512007907502, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 996404847}
     - targetCorrespondingSourceObject: {fileID: -1859661512007907502, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1486723208}
@@ -7461,6 +7564,74 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 0.1, z: 4}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1094848572
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1094848573}
+  - component: {fileID: 1094848575}
+  - component: {fileID: 1094848574}
+  m_Layer: 0
+  m_Name: CheckpointZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1094848573
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1094848572}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0.14}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1230764642}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &1094848574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1094848572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
+  floorIndex: 3
+  respawnZone: {fileID: 764569290}
+--- !u!65 &1094848575
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1094848572}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 0.1, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1118821977
 GameObject:
   m_ObjectHideFlags: 0
@@ -7563,6 +7734,74 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableTile
   isBreakable: 0
   isBroken: 0
+--- !u!1 &1131435266
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1131435267}
+  - component: {fileID: 1131435269}
+  - component: {fileID: 1131435268}
+  m_Layer: 0
+  m_Name: CheckpointZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1131435267
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1131435266}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0.14}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1930341607}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &1131435268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1131435266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
+  floorIndex: 5
+  respawnZone: {fileID: 554865681}
+--- !u!65 &1131435269
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1131435266}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 0.1, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!64 &1132269069
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -7850,7 +8089,6 @@ GameObject:
   - component: {fileID: 1203106627}
   - component: {fileID: 1203106629}
   - component: {fileID: 1203106628}
-  - component: {fileID: 1203106630}
   m_Layer: 0
   m_Name: RespawnZone
   m_TagString: Untagged
@@ -7911,20 +8149,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 0.1, z: 9}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1203106630
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1203106626}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
-  floorIndex: 10
-  respawnZone: {fileID: 1203106628}
 --- !u!1 &1217767018
 GameObject:
   m_ObjectHideFlags: 0
@@ -8529,6 +8753,74 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -5798336961445921588, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
+--- !u!1 &1357055948
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1357055949}
+  - component: {fileID: 1357055951}
+  - component: {fileID: 1357055950}
+  m_Layer: 0
+  m_Name: CheckpointZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1357055949
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357055948}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0.14}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1499160976}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &1357055950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357055948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
+  floorIndex: 9
+  respawnZone: {fileID: 0}
+--- !u!65 &1357055951
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357055948}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 0.1, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!64 &1410043529
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -8612,7 +8904,6 @@ GameObject:
   - component: {fileID: 1429145074}
   - component: {fileID: 1429145076}
   - component: {fileID: 1429145075}
-  - component: {fileID: 1429145077}
   m_Layer: 0
   m_Name: RespawnZone
   m_TagString: Untagged
@@ -8673,20 +8964,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 0.1, z: 9}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1429145077
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1429145073}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
-  floorIndex: 9
-  respawnZone: {fileID: 1429145075}
 --- !u!1 &1434168751
 GameObject:
   m_ObjectHideFlags: 0
@@ -8752,6 +9029,74 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 15.9, y: 0.1, z: 41.9}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1437371879
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1437371880}
+  - component: {fileID: 1437371882}
+  - component: {fileID: 1437371881}
+  m_Layer: 0
+  m_Name: CheckpointZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1437371880
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437371879}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0.14}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1990530092}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &1437371881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437371879}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
+  floorIndex: 7
+  respawnZone: {fileID: 1685641436}
+--- !u!65 &1437371882
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1437371879}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 0.1, z: 10}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1440119627
 GameObject:
@@ -9171,7 +9516,6 @@ GameObject:
   - component: {fileID: 1503540023}
   - component: {fileID: 1503540025}
   - component: {fileID: 1503540024}
-  - component: {fileID: 1503540026}
   m_Layer: 0
   m_Name: RespawnZone
   m_TagString: Untagged
@@ -9232,20 +9576,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 0.1, z: 9}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1503540026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1503540022}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
-  floorIndex: 2
-  respawnZone: {fileID: 1503540024}
 --- !u!64 &1504222252
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -9603,6 +9933,74 @@ BoxCollider:
   m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 15.9, y: 0.1, z: 41.9}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &1607898873
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1607898874}
+  - component: {fileID: 1607898876}
+  - component: {fileID: 1607898875}
+  m_Layer: 0
+  m_Name: CheckpointZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1607898874
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607898873}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0.14}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2048150655}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &1607898875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607898873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
+  floorIndex: 8
+  respawnZone: {fileID: 1953192759}
+--- !u!65 &1607898876
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1607898873}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 0.1, z: 10}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!64 &1618087100
 MeshCollider:
@@ -9995,7 +10393,6 @@ GameObject:
   - component: {fileID: 1685641435}
   - component: {fileID: 1685641437}
   - component: {fileID: 1685641436}
-  - component: {fileID: 1685641438}
   m_Layer: 0
   m_Name: RespawnZone
   m_TagString: Untagged
@@ -10056,20 +10453,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 0.1, z: 9}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1685641438
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1685641434}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
-  floorIndex: 7
-  respawnZone: {fileID: 1685641436}
 --- !u!64 &1688810201
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -10276,6 +10659,74 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BreakableTile
   isBreakable: 0
   isBroken: 0
+--- !u!1 &1732560666
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1732560667}
+  - component: {fileID: 1732560669}
+  - component: {fileID: 1732560668}
+  m_Layer: 0
+  m_Name: CheckpointZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1732560667
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1732560666}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0.14}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1311382339}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &1732560668
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1732560666}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
+  floorIndex: 6
+  respawnZone: {fileID: 205461750}
+--- !u!65 &1732560669
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1732560666}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 0.1, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!64 &1736290250
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -10693,6 +11144,74 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -7561776539906716225, guid: 6c6c86dc638185e4c801a9cd5fc9ef24, type: 3}
+--- !u!1 &1877261088
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1877261089}
+  - component: {fileID: 1877261091}
+  - component: {fileID: 1877261090}
+  m_Layer: 0
+  m_Name: CheckpointZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1877261089
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877261088}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0.14}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1699225728}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
+--- !u!114 &1877261090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877261088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
+  floorIndex: 4
+  respawnZone: {fileID: 261018093}
+--- !u!65 &1877261091
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877261088}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 0.1, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1905369120
 GameObject:
   m_ObjectHideFlags: 0
@@ -11018,7 +11537,6 @@ GameObject:
   - component: {fileID: 1953192758}
   - component: {fileID: 1953192760}
   - component: {fileID: 1953192759}
-  - component: {fileID: 1953192761}
   m_Layer: 0
   m_Name: RespawnZone
   m_TagString: Untagged
@@ -11079,20 +11597,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 0.1, z: 9}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &1953192761
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1953192757}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b132f19f0274f62459bfbf3ecfa40926, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FloorCheckpoint
-  floorIndex: 8
-  respawnZone: {fileID: 1953192759}
 --- !u!1001 &1953423481
 PrefabInstance:
   m_ObjectHideFlags: 0
