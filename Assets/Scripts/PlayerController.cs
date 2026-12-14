@@ -2,6 +2,8 @@ using UnityEngine;
 using Unity.Netcode;
 using UnityEngine.InputSystem;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 
 public class PlayerController : NetworkBehaviour
 {
@@ -48,6 +50,8 @@ public class PlayerController : NetworkBehaviour
         if (IsServer)
         {
             rb.isKinematic = false;
+            SelectSpawnPoint();
+
         } else
         {
             rb.isKinematic = true;
@@ -211,6 +215,20 @@ public class PlayerController : NetworkBehaviour
         }
         
         onKnockback = false;
+    }
+
+    private void SelectSpawnPoint()
+    {
+        List<PlayerSpawn> spawnPoints = FindObjectsByType<PlayerSpawn>(FindObjectsSortMode.InstanceID).ToList();
+
+        foreach (PlayerSpawn spawn in spawnPoints)
+        {
+            if (!spawn.IsOccupied())
+            {
+                spawn.SetAsOccupied(transform);
+                return;
+            }
+        }
     }
 
     private void OnTriggerStay(Collider other)
