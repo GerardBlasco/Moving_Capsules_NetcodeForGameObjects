@@ -47,6 +47,14 @@ public class PlayerController : NetworkBehaviour
     private float cameraPitch;
     private float playerYaw;
 
+    private NetworkVariable<bool> isEliminated = new(
+    false,
+    NetworkVariableReadPermission.Everyone,
+    NetworkVariableWritePermission.Server
+);
+
+    public bool IsEliminated => isEliminated.Value;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -86,6 +94,8 @@ public class PlayerController : NetworkBehaviour
 
         HandleMouseLook();
 
+        if (IsEliminated || IsWaitingForMatch) return;
+
         // 1. Lectura del input local en el cliente dueño
         float horizontal = 0f;
         float vertical = 0f;
@@ -120,7 +130,9 @@ public class PlayerController : NetworkBehaviour
     private void FixedUpdate()
     {
         // REGLA DE ORO DE NETCODE: Solo el server calcula y aplica cambios de físicas autoritativas
-        if (!IsServer) return;
+        if (!IsServer || !IsSpawned) return;
+
+        if (IsEliminated || IsWaitingForMatch) return;
 
         // Control de la rotación.
         Quaternion targetRotation = Quaternion.Euler(
@@ -210,6 +222,8 @@ public class PlayerController : NetworkBehaviour
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void SubmitInputServerRpc(Vector2 input, float yaw)
     {
+        if (IsEliminated || IsWaitingForMatch) return;
+            
         inputVector = Vector2.ClampMagnitude(input, 1f);
         playerYaw = yaw;
     }
@@ -218,6 +232,8 @@ public class PlayerController : NetworkBehaviour
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void SubmitJumpServerRpc()
     {
+        if (IsEliminated || IsWaitingForMatch) return;
+
         tryiedToJump = true;
     }
 
@@ -237,6 +253,8 @@ public class PlayerController : NetworkBehaviour
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void SubmitThrowPreparationServerRpc(bool value)
     {
+        if (IsEliminated || IsWaitingForMatch) return;
+
         preparingToThrow = value;
     }
 
@@ -248,7 +266,7 @@ public class PlayerController : NetworkBehaviour
 
     public void AddKnockback(Vector3 knockback, float knockbackDuration)
     {
-        if (!IsServer) return;
+        if (!IsServer || IsEliminated) return;
 
         onKnockback = true;
         rb.linearVelocity = Vector3.zero;
@@ -317,6 +335,8 @@ public class PlayerController : NetworkBehaviour
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void InteractServerRpc()
     {
+        if (IsEliminated || IsWaitingForMatch) return;
+
         if (grabbable != null)
         {
             tryiedToThrowItem = true;
@@ -341,14 +361,15 @@ public class PlayerController : NetworkBehaviour
     private void HandleMouseLook()
     {
         if (Mouse.current == null) return;
+        if (cameraPivot == null) return;
 
         Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
-        // Rotación horizontal del jugador.
+        // Rotación horizontal.
         playerYaw += mouseDelta.x * mouseSensitivity;
         playerYaw = Mathf.Repeat(playerYaw, 360f);
 
-        // Rotación vertical de la cámara.
+        // Rotación vertical.
         cameraPitch -= mouseDelta.y * mouseSensitivity;
 
         cameraPitch = Mathf.Clamp(
@@ -357,10 +378,101 @@ public class PlayerController : NetworkBehaviour
             maxPitch
         );
 
-        cameraPivot.localRotation = Quaternion.Euler(
-            cameraPitch,
-            0f,
-            0f
-        );
+        if (IsEliminated || IsWaitingForMatch)
+        {
+            // La cámara gira independientemente del cuerpo.
+            float relativeYaw = Mathf.DeltaAngle(
+                transform.eulerAngles.y,
+                playerYaw
+            );
+
+            cameraPivot.localRotation = Quaternion.Euler(
+                cameraPitch,
+                relativeYaw,
+                0f
+            );
+        }
+        else
+        {
+            // El cuerpo controla la rotación horizontal.
+            cameraPivot.localRotation = Quaternion.Euler(
+                cameraPitch,
+                0f,
+                0f
+            );
+        }
+    }
+
+    /// <summary>
+    /// Retira al jugador de la competición y lo
+    /// teletransporta a la zona de espectadores.
+    /// Solo puede ejecutarse desde el servidor.
+    /// </summary>
+    public void EliminatePlayer(Vector3 spectatorPosition)
+    {
+        if (!IsServer || !IsSpawned) return;
+
+        if (IsEliminated) return;
+
+        isEliminated.Value = true;
+
+        // Limpiamos las entradas pendientes.
+        inputVector = Vector2.zero;
+
+        tryiedToJump = false;
+        tryiedToGrabItem = false;
+        tryiedToThrowItem = false;
+        preparingToThrow = false;
+
+        onKnockback = false;
+
+        StopAllCoroutines();
+
+        // Soltamos cualquier objeto que tenga agarrado.
+        if (grabbable != null)
+        {
+            grabbable.StopShakeClientRpc();
+            grabbable.DropObject();
+            grabbable = null;
+        }
+
+        // Detenemos completamente al jugador.
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+
+        // Teletransportamos al jugador.
+        rb.position = spectatorPosition;
+
+        Unity.Netcode.Components.NetworkTransform
+            networkTransform =
+                GetComponent<
+                    Unity.Netcode.Components.NetworkTransform>();
+
+        if (networkTransform != null)
+        {
+            networkTransform.Teleport(
+                spectatorPosition,
+                transform.rotation,
+                transform.localScale
+            );
+        }
+
+        // Impedimos que otras fuerzas físicas lo desplacen.
+        rb.isKinematic = true;
+
+        Debug.Log($"Player {OwnerClientId} eliminado.");
+    }
+
+    private bool IsWaitingForMatch
+    {
+        get
+        {
+            SurvivalGameManager gameManager =
+                SurvivalGameManager.Instance;
+
+            return gameManager != null &&
+                   (!gameManager.IsSpawned ||
+                    !gameManager.MatchStarted);
+        }
     }
 }

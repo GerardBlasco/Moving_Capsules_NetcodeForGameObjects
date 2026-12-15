@@ -67,7 +67,7 @@ public class WindController : MonoBehaviour
     /// Velocidad externa producida por el viento.
     /// </summary>
     public Vector3 WindVelocity =>
-        windEnabled
+        IsWindActive
             ? WindDirection * windSpeed
             : Vector3.zero;
 
@@ -75,7 +75,7 @@ public class WindController : MonoBehaviour
     /// Aceleración aplicada durante un knockback.
     /// </summary>
     public Vector3 WindAcceleration =>
-        windEnabled
+        IsWindActive
             ? WindDirection * knockbackWindAcceleration
             : Vector3.zero;
 
@@ -168,4 +168,20 @@ public class WindController : MonoBehaviour
     }
 
     #endregion
+
+    private bool IsWindActive
+    {
+        get
+        {
+            if (!windEnabled) return false;
+
+            SurvivalGameManager gameManager =
+                SurvivalGameManager.Instance;
+
+            if (gameManager == null) return false;
+
+            return gameManager.MatchStarted &&
+                   !gameManager.MatchFinished;
+        }
+    }
 }
