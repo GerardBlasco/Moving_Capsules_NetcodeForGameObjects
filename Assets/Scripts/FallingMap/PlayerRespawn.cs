@@ -70,6 +70,13 @@ public class PlayerRespawn : NetworkBehaviour
     {
         if (!IsServer) return;
 
+        PlayerController player = GetComponent<PlayerController>();
+
+        if (player != null && player.IsSpectating)
+        {
+            return;
+        }
+
         if (respawnZone == null) return;
 
         if (floorIndex < currentFloor) return;
@@ -102,6 +109,13 @@ public class PlayerRespawn : NetworkBehaviour
     public void Respawn()
     {
         if (!IsServer || !IsSpawned) return;
+
+        PlayerController player = GetComponent<PlayerController>();
+
+        if (player != null && player.IsSpectating)
+        {
+            return;
+        }
 
         if (Time.time < nextRespawnTime) return;
 
@@ -237,17 +251,22 @@ public class PlayerRespawn : NetworkBehaviour
     /// </summary>
     private void TeleportPlayer(Vector3 position)
     {
-        Quaternion rotation = transform.rotation;
+        PlayerController playerController =
+            GetComponent<PlayerController>();
 
-        // Eliminamos la velocidad acumulada.
+        if (playerController != null)
+        {
+            playerController.ResetKnockback();
+        }
+
+        Quaternion rotation = rb.rotation;
+
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
 
-        // Actualizamos la posición física.
         rb.position = position;
         rb.rotation = rotation;
 
-        // Sincronizamos el teletransporte.
         networkTransform.Teleport(
             position,
             rotation,

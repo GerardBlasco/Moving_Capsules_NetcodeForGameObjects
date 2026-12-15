@@ -26,8 +26,26 @@ public class PlayerController : NetworkBehaviour
     private AudioSource audioSource;
 
     private bool onKnockback;
+    private Coroutine knockbackCoroutine;
 
     bool isGrounded;
+
+    [Header("Ground Detection")]
+
+    [SerializeField]
+    private LayerMask groundLayers = ~0;
+
+    [SerializeField]
+    private float groundCheckOffset = 0.6f;
+
+    [SerializeField]
+    private float groundCheckDistance = 0.5f;
+
+    private MovingSurface currentMovingSurface;
+
+    private Vector3 surfaceVelocity;
+
+    private Vector3 airborneSurfaceVelocity;
 
     NetworkGrabbable grabbable;
 
@@ -54,6 +72,19 @@ public class PlayerController : NetworkBehaviour
 );
 
     public bool IsEliminated => isEliminated.Value;
+
+    private NetworkVariable<bool> hasFinishedRace =
+    new(
+        false,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Server
+    );
+
+    public bool HasFinishedRace =>
+        hasFinishedRace.Value;
+
+    public bool IsSpectating =>
+    IsEliminated || HasFinishedRace;
 
     private void Awake()
     {
@@ -94,7 +125,7 @@ public class PlayerController : NetworkBehaviour
 
         HandleMouseLook();
 
-        if (IsEliminated || IsWaitingForMatch) return;
+        if (IsSpectating || IsWaitingForMatch) return;
 
         // 1. Lectura del input local en el cliente dueño
         float horizontal = 0f;
@@ -132,52 +163,63 @@ public class PlayerController : NetworkBehaviour
         // REGLA DE ORO DE NETCODE: Solo el server calcula y aplica cambios de físicas autoritativas
         if (!IsServer || !IsSpawned) return;
 
-        if (IsEliminated || IsWaitingForMatch) return;
+        if (IsSpectating || IsWaitingForMatch) return;
 
-        // Control de la rotación.
-        Quaternion targetRotation = Quaternion.Euler(
-            0f,
-            playerYaw,
-            0f
-        );
+        UpdateGroundDetection();
+
+        Quaternion targetRotation =
+            Quaternion.Euler(0f, playerYaw, 0f);
 
         rb.MoveRotation(targetRotation);
 
-        // Control del movimiento relativo al jugador.
         Vector3 localDirection = new Vector3(
             inputVector.x,
             0f,
             inputVector.y
         );
 
-        Vector3 moveDirection = targetRotation * localDirection;
+        Vector3 moveDirection =
+            targetRotation * localDirection;
 
-        Vector3 targetVelocity = moveDirection * speed;
+        Vector3 targetVelocity =
+            moveDirection * speed;
 
-        // Obtenemos la velocidad externa producida por el viento.
+        // Velocidad adicional del viento.
         Vector3 windVelocity = Vector3.zero;
 
         if (WindController.Instance != null)
         {
-            windVelocity = WindController.Instance.WindVelocity;
+            windVelocity =
+                WindController.Instance.WindVelocity;
         }
 
-        // Aplicamos movimiento si no está recibiendo knockback.
+        // Velocidad adicional de la superficie.
+        Vector3 platformVelocity = isGrounded
+            ? surfaceVelocity
+            : airborneSurfaceVelocity;
+
         if (!onKnockback)
         {
             Vector3 finalVelocity =
-                targetVelocity + windVelocity;
+                targetVelocity +
+                windVelocity +
+                platformVelocity;
+
+            float verticalVelocity = rb.linearVelocity.y;
+
+            if (isGrounded && currentMovingSurface != null && verticalVelocity <= 0f)
+            {
+                verticalVelocity = surfaceVelocity.y;
+            }
 
             rb.linearVelocity = new Vector3(
                 finalVelocity.x,
-                rb.linearVelocity.y,
+                verticalVelocity,
                 finalVelocity.z
             );
         }
         else
         {
-            // Durante un knockback no sobrescribimos la velocidad.
-            // Aplicamos el viento como una aceleración externa.
             if (WindController.Instance != null)
             {
                 rb.AddForce(
@@ -187,25 +229,20 @@ public class PlayerController : NetworkBehaviour
             }
         }
 
-        // Control del estado de si el jugador esta en contacto con el suelo
-        Vector3 raycastPoint = new Vector3(transform.position.x, transform.position.y - 0.6f, transform.position.z);
-        
-        if (Physics.Raycast(raycastPoint, transform.TransformDirection(Vector3.down), 0.5f))
-        {
-            Debug.DrawRay(raycastPoint, transform.TransformDirection(Vector3.down) * 0.5f, Color.yellow);
-            //Debug.Log("Hit something");
-            isGrounded = true;
-        }
-        else
-        {
-            Debug.DrawRay(raycastPoint, transform.TransformDirection(Vector3.down) * 0.5f, Color.yellow);
-            isGrounded = false;
-        }
-
-        // Control del salto
+        // Salto.
         if (tryiedToJump && isGrounded)
         {
-            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            airborneSurfaceVelocity = surfaceVelocity;
+            airborneSurfaceVelocity.y = 0f;
+
+            rb.AddForce(
+                Vector3.up * jumpForce,
+                ForceMode.Impulse
+            );
+
+            isGrounded = false;
+            currentMovingSurface = null;
+
             InvokeSoundClientRpc();
         }
 
@@ -218,11 +255,72 @@ public class PlayerController : NetworkBehaviour
         }
     }
 
+    /// <summary>
+    /// Detecta el suelo y calcula la velocidad
+    /// de la superficie sobre la que está el jugador.
+    /// </summary>
+    private void UpdateGroundDetection()
+    {
+        bool wasGrounded = isGrounded;
+
+        Vector3 previousSurfaceVelocity =
+            surfaceVelocity;
+
+        currentMovingSurface = null;
+        surfaceVelocity = Vector3.zero;
+
+        Vector3 raycastPoint =
+            rb.position -
+            Vector3.up * groundCheckOffset;
+
+        isGrounded = Physics.Raycast(
+            raycastPoint,
+            Vector3.down,
+            out RaycastHit hit,
+            groundCheckDistance,
+            groundLayers,
+            QueryTriggerInteraction.Ignore
+        );
+
+        Debug.DrawRay(
+            raycastPoint,
+            Vector3.down * groundCheckDistance,
+            isGrounded ? Color.green : Color.red
+        );
+
+        if (isGrounded)
+        {
+            currentMovingSurface =
+                hit.collider
+                    .GetComponentInParent<MovingSurface>();
+
+            if (currentMovingSurface != null &&
+                currentMovingSurface.IsSpawned)
+            {
+                surfaceVelocity =
+                    currentMovingSurface.GetVelocityAtPoint(
+                        hit.point
+                    );
+            }
+
+            airborneSurfaceVelocity = Vector3.zero;
+        }
+        else if (wasGrounded)
+        {
+            // Conservamos la velocidad horizontal
+            // al abandonar una plataforma.
+            airborneSurfaceVelocity =
+                previousSurfaceVelocity;
+
+            airborneSurfaceVelocity.y = 0f;
+        }
+    }
+
     // El server recibe la dirección pedida por el cliente
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void SubmitInputServerRpc(Vector2 input, float yaw)
     {
-        if (IsEliminated || IsWaitingForMatch) return;
+        if (IsSpectating || IsWaitingForMatch) return;
             
         inputVector = Vector2.ClampMagnitude(input, 1f);
         playerYaw = yaw;
@@ -232,7 +330,7 @@ public class PlayerController : NetworkBehaviour
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void SubmitJumpServerRpc()
     {
-        if (IsEliminated || IsWaitingForMatch) return;
+        if (IsSpectating || IsWaitingForMatch) return;
 
         tryiedToJump = true;
     }
@@ -253,7 +351,7 @@ public class PlayerController : NetworkBehaviour
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void SubmitThrowPreparationServerRpc(bool value)
     {
-        if (IsEliminated || IsWaitingForMatch) return;
+        if (IsSpectating || IsWaitingForMatch) return;
 
         preparingToThrow = value;
     }
@@ -266,12 +364,28 @@ public class PlayerController : NetworkBehaviour
 
     public void AddKnockback(Vector3 knockback, float knockbackDuration)
     {
-        if (!IsServer || IsEliminated) return;
+        if (!IsServer || !IsSpawned) return;
+
+        if (IsSpectating || IsWaitingForMatch)
+            return;
+
+        if (knockbackCoroutine != null)
+        {
+            StopCoroutine(knockbackCoroutine);
+        }
 
         onKnockback = true;
+
         rb.linearVelocity = Vector3.zero;
-        rb.AddForce(knockback, ForceMode.Impulse);
-        StartCoroutine(KnockbackTimer(knockbackDuration));
+
+        rb.AddForce(
+            knockback,
+            ForceMode.Impulse
+        );
+
+        knockbackCoroutine = StartCoroutine(
+            KnockbackTimer(knockbackDuration)
+        );
     }
 
     public IEnumerator KnockbackTimer(float duration)
@@ -287,6 +401,32 @@ public class PlayerController : NetworkBehaviour
         }
         
         onKnockback = false;
+        knockbackCoroutine = null;
+    }
+
+    /// <summary>
+    /// Cancela el knockback actual y devuelve
+    /// el control del movimiento al jugador.
+    /// </summary>
+    public void ResetKnockback()
+    {
+        if (!IsServer) return;
+
+        if (knockbackCoroutine != null)
+        {
+            StopCoroutine(knockbackCoroutine);
+            knockbackCoroutine = null;
+        }
+
+        onKnockback = false;
+
+        currentMovingSurface = null;
+
+        surfaceVelocity = Vector3.zero;
+
+        airborneSurfaceVelocity = Vector3.zero;
+
+        isGrounded = false;
     }
 
     private void OnTriggerStay(Collider other)
@@ -335,7 +475,7 @@ public class PlayerController : NetworkBehaviour
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void InteractServerRpc()
     {
-        if (IsEliminated || IsWaitingForMatch) return;
+        if (IsSpectating || IsWaitingForMatch) return;
 
         if (grabbable != null)
         {
@@ -378,7 +518,7 @@ public class PlayerController : NetworkBehaviour
             maxPitch
         );
 
-        if (IsEliminated || IsWaitingForMatch)
+        if (IsSpectating || IsWaitingForMatch)
         {
             // La cámara gira independientemente del cuerpo.
             float relativeYaw = Mathf.DeltaAngle(
@@ -463,16 +603,105 @@ public class PlayerController : NetworkBehaviour
         Debug.Log($"Player {OwnerClientId} eliminado.");
     }
 
+    /// <summary>
+    /// Finaliza la participación del jugador
+    /// y lo traslada a la zona de espectadores.
+    /// </summary>
+    public void CompleteRace(Vector3 spectatorPosition)
+    {
+        if (!IsServer || !IsSpawned)
+            return;
+
+        if (IsSpectating)
+            return;
+
+        hasFinishedRace.Value = true;
+
+        inputVector = Vector2.zero;
+
+        tryiedToJump = false;
+        tryiedToGrabItem = false;
+        tryiedToThrowItem = false;
+        preparingToThrow = false;
+
+        StopAllCoroutines();
+
+        ResetKnockback();
+
+        if (grabbable != null)
+        {
+            grabbable.StopShakeClientRpc();
+
+            grabbable.DropObject();
+
+            grabbable = null;
+        }
+
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+
+        rb.position = spectatorPosition;
+
+        Unity.Netcode.Components.NetworkTransform
+            networkTransform =
+                GetComponent<
+                    Unity.Netcode.Components.NetworkTransform
+                >();
+
+        if (networkTransform != null)
+        {
+            networkTransform.Teleport(
+                spectatorPosition,
+                rb.rotation,
+                transform.localScale
+            );
+        }
+
+        rb.isKinematic = true;
+
+        Debug.Log(
+            $"Player {OwnerClientId} ha terminado la carrera."
+        );
+    }
+
+    /// <summary>
+    /// Comprueba si el minijuego actual permite
+    /// el movimiento del jugador.
+    /// </summary>
     private bool IsWaitingForMatch
     {
         get
         {
-            SurvivalGameManager gameManager =
+            SurvivalGameManager survivalManager =
                 SurvivalGameManager.Instance;
 
-            return gameManager != null &&
-                   (!gameManager.IsSpawned ||
-                    !gameManager.MatchStarted);
+            if (survivalManager != null)
+            {
+                return !survivalManager.IsSpawned ||
+                       !survivalManager.MatchStarted;
+            }
+
+            RaceGameManager raceManager =
+                RaceGameManager.Instance;
+
+            if (raceManager != null)
+            {
+                if (!raceManager.IsSpawned)
+                    return true;
+
+                if (!raceManager.IsMovementAllowed)
+                    return true;
+
+                // El servidor impide que jugadores
+                // conectados tarde participen.
+                if (IsServer &&
+                    !raceManager.IsParticipant(OwnerClientId))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }

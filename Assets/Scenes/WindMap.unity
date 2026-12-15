@@ -4177,7 +4177,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SurvivalGameManager
   ShowTopMostFoldoutHeaderGroup: 1
   spectatorSpawnZone: {fileID: 737456857}
-  minimumPlayers: 1
+  minimumPlayers: 2
   showDebugLogs: 1
 --- !u!1001 &685135422
 PrefabInstance:

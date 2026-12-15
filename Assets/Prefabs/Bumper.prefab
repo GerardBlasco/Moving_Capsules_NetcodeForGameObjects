@@ -203,3 +203,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BumperController
   ShowTopMostFoldoutHeaderGroup: 1
+  visualTransform: {fileID: 1478597996015690068}
+  bumpForce: 10
+  verticalForce: 2
+  knockbackDuration: 0.8
+  hitCooldown: 1
+  scaleMultiplier: 1.2
+  expandDuration: 0.15
+  recoverDuration: 0.3
