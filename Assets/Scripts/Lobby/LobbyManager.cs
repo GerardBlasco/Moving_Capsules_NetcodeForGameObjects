@@ -43,9 +43,15 @@ public class LobbyManager : MonoBehaviour
 
     private void OnClientDisconnected(ulong clientId)
     {
+        Debug.Log("Se ha entrado en client disconnected");
+
         if (NetworkManager.Singleton.IsServer) return;
 
-        if (clientId != NetworkManager.ServerClientId) return;
+        Debug.Log("El cliente desconectado no es servidor");
+
+        if (clientId == NetworkManager.ServerClientId) return;
+
+        Debug.Log("El id del cliente no es el mismo que el id del servidor");
 
         if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
         {
