@@ -72,6 +72,7 @@ public class LobbyUI : NetworkBehaviour
             if (lobbyPlayers.Count > i)
             {
                 lobbyPlayerCards[i].UpdateCard(lobbyPlayers[i]);
+
             }
             else
             {
