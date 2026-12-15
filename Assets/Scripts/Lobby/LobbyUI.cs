@@ -19,13 +19,18 @@ public class LobbyUI : NetworkBehaviour
         if (IsClient)
         {
             lobbyPlayers.OnListChanged += HandleLobbyPlayerStateChanged;
+
+            SubmitNewPlayerDataServerRpc(PlayerData.playerName);
+
+            Debug.Log("New client's name: " + PlayerData.playerName);
         }
 
         if (IsServer)
         {
             startGameButton.gameObject.SetActive(true);
 
-            NetworkManager.Singleton.OnClientConnectedCallback += HandleClientConnected;
+            Debug.Log("New server's name: " + PlayerData.playerName);
+
             NetworkManager.Singleton.OnClientDisconnectCallback += HandleClientDisconnected;
 
             foreach (NetworkClient client in NetworkManager.Singleton.ConnectedClientsList)
@@ -41,7 +46,6 @@ public class LobbyUI : NetworkBehaviour
 
         if (NetworkManager.Singleton)
         {
-            NetworkManager.Singleton.OnClientConnectedCallback -= HandleClientConnected;
             NetworkManager.Singleton.OnClientDisconnectCallback -= HandleClientDisconnected;
         }
     }
@@ -96,11 +100,6 @@ public class LobbyUI : NetworkBehaviour
             }
         }
 
-        Debug.Log($"Client connected: {clientId}");
-        Debug.Log($"Adding player name: {PlayerData.playerName}");
-
-        lobbyPlayers.Add(new LobbyPlayerState(clientId, PlayerData.playerName, false));
-
         Debug.Log($"Players count = {lobbyPlayers.Count}");
     }
 
@@ -134,6 +133,12 @@ public class LobbyUI : NetworkBehaviour
         if (rpcParams.Receive.SenderClientId != NetworkManager.Singleton.LocalClientId) return;
 
         if (!AllPlayersReady()) return;
+    }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    private void SubmitNewPlayerDataServerRpc(string playerName, RpcParams rpcParams = default)
+    {
+        lobbyPlayers.Add(new LobbyPlayerState(rpcParams.Receive.SenderClientId, playerName, false));
     }
 
     public void OnLeaveClicked()
