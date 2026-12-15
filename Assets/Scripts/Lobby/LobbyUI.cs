@@ -1,5 +1,7 @@
+using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class LobbyUI : NetworkBehaviour
@@ -32,11 +34,6 @@ public class LobbyUI : NetworkBehaviour
             Debug.Log("New server's name: " + PlayerData.playerName);
 
             NetworkManager.Singleton.OnClientDisconnectCallback += HandleClientDisconnected;
-
-            foreach (NetworkClient client in NetworkManager.Singleton.ConnectedClientsList)
-            {
-                HandleClientConnected(client.ClientId);
-            }
         }
     }
 
@@ -88,21 +85,6 @@ public class LobbyUI : NetworkBehaviour
         }
     }
 
-    private void HandleClientConnected(ulong clientId)
-    {
-        Debug.Log($"Client connected: {clientId}");
-
-        foreach (LobbyPlayerState player in lobbyPlayers)
-        {
-            if (player.clientId == clientId)
-            {
-                return;
-            }
-        }
-
-        Debug.Log($"Players count = {lobbyPlayers.Count}");
-    }
-
     private void HandleClientDisconnected(ulong clientId)
     {
         for (int i = 0; i < lobbyPlayers.Count; i++)
@@ -133,6 +115,8 @@ public class LobbyUI : NetworkBehaviour
         if (rpcParams.Receive.SenderClientId != NetworkManager.Singleton.LocalClientId) return;
 
         if (!AllPlayersReady()) return;
+
+        NetworkManager.SceneManager.LoadScene("TestScene", LoadSceneMode.Single);
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
@@ -143,7 +127,8 @@ public class LobbyUI : NetworkBehaviour
 
     public void OnLeaveClicked()
     {
-        
+        NetworkManager.Singleton.Shutdown();
+        SceneManager.LoadScene("MainScene");
     }
 
     public void OnReadyClicked()
