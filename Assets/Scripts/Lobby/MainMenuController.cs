@@ -9,6 +9,11 @@ public class MainMenuController : MonoBehaviour
         PlayerData.playerName = newName;
     }
 
+    public void SetTargetIP(string newIP)
+    {
+        PlayerData.targetIP = newIP;
+    }
+
     public void HostGame()
     {
         PlayerData.isHost = true;

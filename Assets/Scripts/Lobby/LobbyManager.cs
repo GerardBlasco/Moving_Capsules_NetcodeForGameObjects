@@ -11,16 +11,50 @@ public class LobbyManager : MonoBehaviour
     {
         DontDestroyOnLoad(gameObject);
 
+        var transport = NetworkManager.Singleton.GetComponent<Unity.Netcode.Transports.UTP.UnityTransport>();
+
         if (PlayerData.isHost)
         {
+            if (transport != null)
+            {
+                transport.SetConnectionData(GetLocalIPAdress(), 7777, "0.0.0.0");
+                Debug.Log("Host's IP: " + GetLocalIPAdress());
+            }
+
             NetworkManager.Singleton.StartHost();
         }
         else
         {
+            if (transport != null)
+            {
+                transport.SetConnectionData(PlayerData.targetIP, 7777);
+                transport.ConnectTimeoutMS = 1000;
+                transport.MaxConnectAttempts = 8;
+
+                Debug.Log("Trying to connect to IP: " + PlayerData.targetIP);
+            }
+
             NetworkManager.Singleton.StartClient();
         }
 
         NetworkManager.Singleton.SceneManager.OnLoadEventCompleted += OnSceneLoaded;
+        NetworkManager.Singleton.OnClientDisconnectCallback += OnClientDisconnected;
+    }
+
+    private void OnClientDisconnected(ulong clientId)
+    {
+        if (NetworkManager.Singleton.IsServer) return;
+
+        if (clientId != NetworkManager.ServerClientId) return;
+
+        if (NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening)
+        {
+            NetworkManager.Singleton.Shutdown();
+        }
+
+        Debug.LogWarning("HOST DESCONECTADO. Volviendo a MainScene.");
+
+        SceneManager.LoadScene("MainScene");
     }
 
     private void OnDestroy()
@@ -28,6 +62,7 @@ public class LobbyManager : MonoBehaviour
         if (NetworkManager.Singleton != null && NetworkManager.Singleton.SceneManager != null)
         {
             NetworkManager.Singleton.SceneManager.OnLoadEventCompleted -= OnSceneLoaded;
+            NetworkManager.Singleton.OnClientDisconnectCallback -= OnClientDisconnected;
         }
     }
 
@@ -48,5 +83,32 @@ public class LobbyManager : MonoBehaviour
         GameObject player = Instantiate(playerPrefab);
 
         player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
+    }
+
+    private string GetLocalIPAdress()
+    {
+        try
+        {
+            var host = System.Net.Dns.GetHostEntry(System.Net.Dns.GetHostName());
+
+            foreach (var ip in host.AddressList)
+            {
+                if (ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
+                {
+                    string ipString = ip.ToString();
+
+                    if (!ipString.StartsWith("127."))
+                    {
+                        return ipString;
+                    }
+                }
+            }
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning($"No se pudo obtener la IP local: {e.Message}");
+        }
+
+        return "127.0.0.1";
     }
 }
