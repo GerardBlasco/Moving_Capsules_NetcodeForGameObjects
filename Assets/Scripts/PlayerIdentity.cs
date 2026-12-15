@@ -8,6 +8,8 @@ using System;
 
 public class PlayerIdentity : NetworkBehaviour
 {
+    [SerializeField] Camera selfCamera;
+
     private List<Material> playerMaterials = new List<Material>();
 
     private bool tryingColorChange;
@@ -118,5 +120,10 @@ public class PlayerIdentity : NetworkBehaviour
     public Color GetRandomColor()
     {
         return UnityEngine.Random.ColorHSV();
+    }
+
+    public Camera GetSelfCamera()
+    {
+        return selfCamera;
     }
 }
