@@ -71,8 +71,8 @@ public class LobbyUI : NetworkBehaviour
         {
             if (lobbyPlayers.Count > i)
             {
-                lobbyPlayerCards[i].UpdateCard(lobbyPlayers[i]);
-
+                PlayerIdentity playerIdentity = GetPlayerIdentity(lobbyPlayers[i].clientId);
+                lobbyPlayerCards[i].UpdateCard(lobbyPlayers[i], playerIdentity);
             }
             else
             {
@@ -140,5 +140,21 @@ public class LobbyUI : NetworkBehaviour
     public void OnStartClicked()
     {
         StartGameServerRpc();
+    }
+
+    private PlayerIdentity GetPlayerIdentity(ulong clientId)
+    {
+        PlayerIdentity[] players =
+            FindObjectsByType<PlayerIdentity>(FindObjectsSortMode.None);
+
+        foreach (PlayerIdentity player in players)
+        {
+            if (player.OwnerClientId == clientId)
+            {
+                return player;
+            }
+        }
+
+        return null;
     }
 }

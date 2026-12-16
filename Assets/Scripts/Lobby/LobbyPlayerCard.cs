@@ -16,30 +16,23 @@ public class LobbyPlayerCard : MonoBehaviour
     private RenderTexture renderTexture;
     private Camera previewCamera;
 
-    public void Initialize(PlayerIdentity player)
-    {
-        previewCamera = player.GetSelfCamera();
-    }
-
-    public void UpdateCard(LobbyPlayerState lobbyPlayerState)
+    public void UpdateCard(LobbyPlayerState lobbyPlayerState, PlayerIdentity player)
     {
         Debug.Log($"Updating card: {lobbyPlayerState.playerName}");
 
         playerNameText.text = lobbyPlayerState.playerName.ToString();
         readyToggle.isOn = lobbyPlayerState.isReady;
-        CreateRenderTexture();
+        CreateRenderTexture(player);
 
         waitingForPlayerPanel.SetActive(false);
         playerDataPanel.SetActive(true);
     }
 
-    private void CreateRenderTexture()
+    private void CreateRenderTexture(PlayerIdentity player)
     {
         renderTexture = new RenderTexture(256, 256, 16, RenderTextureFormat.ARGB32);
 
-        PlayerIdentity playerIdentity = FindAnyObjectByType<PlayerIdentity>();
-
-        previewCamera = playerIdentity.GetSelfCamera();
+        previewCamera = player.GetSelfCamera();
 
         renderTexture.name = "CharacterPreview_RT";
 
