@@ -2,6 +2,8 @@ using UnityEngine;
 using Unity.Netcode;
 using UnityEngine.InputSystem;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 
 public class PlayerController : NetworkBehaviour
 {
@@ -99,6 +101,8 @@ public class PlayerController : NetworkBehaviour
         if (IsServer)
         {
             rb.isKinematic = false;
+            SelectSpawnPoint();
+
         } else
         {
             rb.isKinematic = true;
@@ -111,23 +115,26 @@ public class PlayerController : NetworkBehaviour
 
         playerYaw = transform.eulerAngles.y;
 
-        if (IsOwner)
-        {
-            Cursor.lockState = CursorLockMode.Locked;
-            Cursor.visible = false;
-        }
+        // AÃ‘ADIR AL ENTRAR A JUEGO!!!
+        //if (IsOwner)
+        //{
+        //    Cursor.lockState = CursorLockMode.Locked;
+        //    Cursor.visible = false;
+        //}
     }
 
     void Update()
     {
-        // REGLA DE ORO DE NETCODE: SOlo el cliente dueño (IsOwner) lee sus propias entradas de teclado
+        // REGLA DE ORO DE NETCODE: SOlo el cliente dueï¿½o (IsOwner) lee sus propias entradas de teclado
         if (!IsOwner) return;
+
+        if (!GameState.InputsAllowed()) return;
 
         HandleMouseLook();
 
         if (IsSpectating || IsWaitingForMatch) return;
 
-        // 1. Lectura del input local en el cliente dueño
+        // 1. Lectura del input local en el cliente dueï¿½o
         float horizontal = 0f;
         float vertical = 0f;
 
@@ -160,7 +167,7 @@ public class PlayerController : NetworkBehaviour
 
     private void FixedUpdate()
     {
-        // REGLA DE ORO DE NETCODE: Solo el server calcula y aplica cambios de físicas autoritativas
+        // REGLA DE ORO DE NETCODE: Solo el server calcula y aplica cambios de fï¿½sicas autoritativas
         if (!IsServer || !IsSpawned) return;
 
         if (IsSpectating || IsWaitingForMatch) return;
@@ -257,7 +264,7 @@ public class PlayerController : NetworkBehaviour
 
     /// <summary>
     /// Detecta el suelo y calcula la velocidad
-    /// de la superficie sobre la que está el jugador.
+    /// de la superficie sobre la que estï¿½ el jugador.
     /// </summary>
     private void UpdateGroundDetection()
     {
@@ -316,7 +323,7 @@ public class PlayerController : NetworkBehaviour
         }
     }
 
-    // El server recibe la dirección pedida por el cliente
+    // El server recibe la direcciï¿½n pedida por el cliente
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void SubmitInputServerRpc(Vector2 input, float yaw)
     {
@@ -429,6 +436,20 @@ public class PlayerController : NetworkBehaviour
         isGrounded = false;
     }
 
+    public void SelectSpawnPoint()
+    {
+        List<PlayerSpawn> spawnPoints = FindObjectsByType<PlayerSpawn>(FindObjectsSortMode.InstanceID).ToList();
+
+        foreach (PlayerSpawn spawn in spawnPoints)
+        {
+            if (!spawn.IsOccupied())
+            {
+                spawn.SetAsOccupied(transform);
+                return;
+            }
+        }
+    }
+
     private void OnTriggerStay(Collider other)
     {
         if (!IsServer) return;
@@ -505,11 +526,11 @@ public class PlayerController : NetworkBehaviour
 
         Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 
-        // Rotación horizontal.
+        // Rotaciï¿½n horizontal.
         playerYaw += mouseDelta.x * mouseSensitivity;
         playerYaw = Mathf.Repeat(playerYaw, 360f);
 
-        // Rotación vertical.
+        // Rotaciï¿½n vertical.
         cameraPitch -= mouseDelta.y * mouseSensitivity;
 
         cameraPitch = Mathf.Clamp(
@@ -520,7 +541,7 @@ public class PlayerController : NetworkBehaviour
 
         if (IsSpectating || IsWaitingForMatch)
         {
-            // La cámara gira independientemente del cuerpo.
+            // La cï¿½mara gira independientemente del cuerpo.
             float relativeYaw = Mathf.DeltaAngle(
                 transform.eulerAngles.y,
                 playerYaw
@@ -534,7 +555,7 @@ public class PlayerController : NetworkBehaviour
         }
         else
         {
-            // El cuerpo controla la rotación horizontal.
+            // El cuerpo controla la rotaciï¿½n horizontal.
             cameraPivot.localRotation = Quaternion.Euler(
                 cameraPitch,
                 0f,
@@ -544,7 +565,7 @@ public class PlayerController : NetworkBehaviour
     }
 
     /// <summary>
-    /// Retira al jugador de la competición y lo
+    /// Retira al jugador de la competiciï¿½n y lo
     /// teletransporta a la zona de espectadores.
     /// Solo puede ejecutarse desde el servidor.
     /// </summary>
@@ -597,14 +618,14 @@ public class PlayerController : NetworkBehaviour
             );
         }
 
-        // Impedimos que otras fuerzas físicas lo desplacen.
+        // Impedimos que otras fuerzas fï¿½sicas lo desplacen.
         rb.isKinematic = true;
 
         Debug.Log($"Player {OwnerClientId} eliminado.");
     }
 
     /// <summary>
-    /// Finaliza la participación del jugador
+    /// Finaliza la participaciï¿½n del jugador
     /// y lo traslada a la zona de espectadores.
     /// </summary>
     public void CompleteRace(Vector3 spectatorPosition)

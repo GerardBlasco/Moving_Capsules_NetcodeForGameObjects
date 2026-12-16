@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainScene.unity
+    guid: bff359a2dce4432419de7b010346b390
+  - enabled: 1
     path: Assets/Scenes/RaceMap.unity
     guid: 306fcbbca609ec24ea3043513ce4d2d1
   - enabled: 1
@@ -15,6 +18,12 @@ EditorBuildSettings:
     path: Assets/Scenes/FallingMap.unity
     guid: f40cb7fddf387ea4faae6c7e5e9e24b2
   - enabled: 1
+    path: Assets/Scenes/LobbyScene.unity
+    guid: 6d4f0d9a796343148955da73838ea871
+  - enabled: 1
+    path: Assets/Scenes/TestScene.unity
+    guid: 45f932a384bab5d4c8ffba8b9c763647
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
   m_configObjects:

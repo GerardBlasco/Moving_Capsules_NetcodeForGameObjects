@@ -4,12 +4,17 @@ using Unity.Collections;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 
 public class PlayerIdentity : NetworkBehaviour
 {
+    [SerializeField] Camera selfCamera;
+
     private List<Material> playerMaterials = new List<Material>();
 
     private bool tryingColorChange;
+
+    public static event Action<PlayerIdentity> OnPlayerSpawnOnServer;
 
     // Almacena todos los materiales de los mesh renderers del player
     private void Awake()
@@ -22,7 +27,7 @@ public class PlayerIdentity : NetworkBehaviour
         }
     }
 
-    private readonly NetworkVariable<FixedString32Bytes> userName = new NetworkVariable<FixedString32Bytes>(
+    public readonly NetworkVariable<FixedString32Bytes> userName = new NetworkVariable<FixedString32Bytes>(
         "Jugador Desconocido",
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server);
@@ -36,6 +41,11 @@ public class PlayerIdentity : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         base.OnNetworkSpawn();
+
+        if (IsServer)
+        {
+            OnPlayerSpawnOnServer?.Invoke(this);
+        }
 
         userColor.OnValueChanged += OnUserColorChanged;
         userName.OnValueChanged += OnUserNameChanged;
@@ -109,6 +119,11 @@ public class PlayerIdentity : NetworkBehaviour
     // Devuelve un tono de color random
     public Color GetRandomColor()
     {
-        return Random.ColorHSV();
+        return UnityEngine.Random.ColorHSV();
+    }
+
+    public Camera GetSelfCamera()
+    {
+        return selfCamera;
     }
 }
