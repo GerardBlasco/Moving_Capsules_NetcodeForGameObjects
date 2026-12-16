@@ -74,13 +74,13 @@ public class LobbyManager : MonoBehaviour
 
     private void OnSceneLoaded(string sceneName, LoadSceneMode mode, List<ulong> clientsIds, List<ulong> clientsTimedOut)
     {
-        if (sceneName != "TestScene") return;
+        if (sceneName != "RaceMap") return;
 
         GameState.EnableInputs();
 
         if (!NetworkManager.Singleton.IsServer) return;
 
-        SpawnPlayers();
+        //SpawnPlayers();
     }
 
     private void SpawnPlayers()

@@ -470,6 +470,11 @@ public class RaceGameManager : NetworkBehaviour
         if (RemainingPlayers > 0)
             return;
 
+        foreach (RaceResult result in raceResults)
+        {
+            ScoreboardManager.UpdatePlayerScore(result.ClientId, result.Position, result.FinishTime);
+        }
+
         raceState.Value = RaceState.Finished;
     }
 

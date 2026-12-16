@@ -119,13 +119,14 @@ public class LobbyUI : NetworkBehaviour
 
         if (!AllPlayersReady()) return;
 
-        NetworkManager.SceneManager.LoadScene("TestScene", LoadSceneMode.Single);
+        NetworkManager.SceneManager.LoadScene("RaceMap", LoadSceneMode.Single);
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     private void SubmitNewPlayerDataServerRpc(string playerName, RpcParams rpcParams = default)
     {
         lobbyPlayers.Add(new LobbyPlayerState(rpcParams.Receive.SenderClientId, playerName, false));
+        ScoreboardManager.RegisterPlayer(new LobbyPlayerState(rpcParams.Receive.SenderClientId, playerName, false));
     }
 
     public void OnLeaveClicked()

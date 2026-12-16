@@ -8,11 +8,27 @@ public struct LobbyPlayerState : INetworkSerializable, IEquatable<LobbyPlayerSta
     public FixedString32Bytes playerName;
     public bool isReady;
 
+    public int totalScore;
+    public float totalTime;
+
     public LobbyPlayerState(ulong clientId, FixedString32Bytes playerName, bool isReady)
     {
         this.clientId = clientId;
         this.playerName = playerName;
         this.isReady = isReady;
+
+        totalScore = 0;
+        totalTime = 0;
+    }
+
+    public void AddScore(int score)
+    {
+        totalScore += score;
+    }
+
+    public void AddTime(float time)
+    {
+        totalTime += time;
     }
 
     public bool Equals(LobbyPlayerState other)
