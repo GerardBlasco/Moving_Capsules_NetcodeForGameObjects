@@ -129,6 +129,6 @@ MonoBehaviour:
   impactDamage: 1
   pressureDamageInterval: 2
   pressureDamage: 1
-  intactColor: {r: 0.3, g: 0.6, b: 0.9, a: 1}
-  damagedColor: {r: 1, g: 0.75, b: 0.2, a: 1}
-  criticalColor: {r: 0.9, g: 0.25, b: 0.2, a: 1}
+  intactColor: {r: 0.14297791, g: 0.36631754, b: 0.5943396, a: 1}
+  damagedColor: {r: 0.14117648, g: 0.59607846, b: 0.2733403, a: 1}
+  criticalColor: {r: 0.59607846, g: 0.5251763, b: 0.14117648, a: 1}

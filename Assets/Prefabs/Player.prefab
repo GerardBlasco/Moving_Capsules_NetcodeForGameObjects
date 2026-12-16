@@ -168,6 +168,11 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   minThrowPower: 1
   maxThrowPower: 20
+  groundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  groundCheckOffset: 0.6
+  groundCheckDistance: 0.5
   grabbablePivot: {fileID: 4552098009358425027}
   playerCamera: {fileID: 6246347397375042183}
   cameraPivot: {fileID: 5031975073481851461}
