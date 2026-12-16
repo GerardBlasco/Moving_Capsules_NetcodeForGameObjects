@@ -74,21 +74,21 @@ public class LobbyManager : MonoBehaviour
 
     private void OnSceneLoaded(string sceneName, LoadSceneMode mode, List<ulong> clientsIds, List<ulong> clientsTimedOut)
     {
-        if (!NetworkManager.Singleton.IsServer) return;
-
         if (sceneName != "TestScene") return;
 
-        foreach (ulong clientId in NetworkManager.Singleton.ConnectedClientsIds)
-        {
-            SpawnPlayers(clientId);
-        }
+        GameState.EnableInputs();
+
+        if (!NetworkManager.Singleton.IsServer) return;
+
+        SpawnPlayers();
     }
 
-    private void SpawnPlayers(ulong clientId)
+    private void SpawnPlayers()
     {
-        GameObject player = Instantiate(playerPrefab);
-
-        player.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId);
+        foreach (PlayerController player in FindObjectsByType<PlayerController>(FindObjectsSortMode.None))
+        {
+            player.SelectSpawnPoint();
+        }
     }
 
     private string GetLocalIPAdress()

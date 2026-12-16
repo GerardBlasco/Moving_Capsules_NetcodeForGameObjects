@@ -35,6 +35,8 @@ public class LobbyUI : NetworkBehaviour
 
             NetworkManager.Singleton.OnClientDisconnectCallback += HandleClientDisconnected;
         }
+
+        GameState.DisableInputs();
     }
 
     public override void OnDestroy()
@@ -144,8 +146,7 @@ public class LobbyUI : NetworkBehaviour
 
     private PlayerIdentity GetPlayerIdentity(ulong clientId)
     {
-        PlayerIdentity[] players =
-            FindObjectsByType<PlayerIdentity>(FindObjectsSortMode.None);
+        PlayerIdentity[] players = FindObjectsByType<PlayerIdentity>(FindObjectsSortMode.None);
 
         foreach (PlayerIdentity player in players)
         {

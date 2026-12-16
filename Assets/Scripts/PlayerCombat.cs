@@ -62,6 +62,8 @@ public class PlayerCombat : NetworkBehaviour
     {
         if (!IsOwner) return;
 
+        if (!GameState.InputsAllowed()) return;
+
         if (Keyboard.current != null)
         {
             if (Keyboard.current.fKey.wasPressedThisFrame) ShootServerRpc();

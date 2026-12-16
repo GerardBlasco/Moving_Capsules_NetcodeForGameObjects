@@ -63,6 +63,8 @@ public class PlayerController : NetworkBehaviour
         // REGLA DE ORO DE NETCODE: SOlo el cliente dueño (IsOwner) lee sus propias entradas de teclado
         if (!IsOwner) return;
 
+        if (!GameState.InputsAllowed()) return;
+
         // 1. Lectura del input local en el cliente dueño
         float horizontal = 0f;
         float vertical = 0f;
@@ -217,7 +219,7 @@ public class PlayerController : NetworkBehaviour
         onKnockback = false;
     }
 
-    private void SelectSpawnPoint()
+    public void SelectSpawnPoint()
     {
         List<PlayerSpawn> spawnPoints = FindObjectsByType<PlayerSpawn>(FindObjectsSortMode.InstanceID).ToList();
 
